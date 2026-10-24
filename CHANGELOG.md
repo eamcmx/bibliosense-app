@@ -2,6 +2,96 @@
 
 All notable user-facing changes. Dates are release dates.
 
+## 0.8.0 (2026-10)
+
+AI with no key and no account, model lists that keep up with new models, and fixes to
+exports, to Cancel and Stop, and to the standalone dashboard file.
+
+### New
+- **Free AI, with no key at all.** OVHcloud answers without a key or an account, and
+  it is the service a new installation starts on (an installation you already have keeps
+  its service). It allows two requests a minute for each model, shared by everyone on the
+  same network address (a campus or office network counts as one), so bibliosense waits
+  about 30 seconds between calls: an analysis with AI takes about half an hour (the
+  relevance screen adds about 25 minutes per 1,000 records), and screening about 30
+  seconds a record; on a shared network expect longer. The analysis panel says so before
+  you start, and the screening and theme steps show the time left.
+- **Two services with a free key.** Groq answers quickly but admits 8,000 tokens a minute
+  for each model, so bibliosense spaces its calls (about 10 seconds a screened record, a
+  minute for each group of 20 in the relevance screen), with 1,000 requests a day for each
+  model. It refuses any request above 8,000 tokens: with it the four narratives of the full
+  report, the research-gap digest, the assistant and Suggest themes (above about 25
+  records) fail, and so can document types when many records have no type. OpenRouter's
+  free models allow 50 requests a day, enough for small jobs (one analysis with AI needs
+  about 60); its default, *Any free model*, lets OpenRouter pick a free model that is up.
+  OpenRouter passes your text on to the host of the model. The AI settings link to the page
+  where each key is made.
+- **Model lists that stay current.** The Claude lists (subscription and Anthropic key)
+  start with *always the newest* entries for Haiku, Sonnet, Opus and Fable, and the note
+  under the list says which model each is today (Claude Sonnet 5.5 at release). When a
+  newer model comes out, bibliosense adds it to the list of models published in this
+  repository (`catalog/models.json`), and your copy uses it within a day, without an
+  update. The fixed versions follow, for a report that must stay on one model. OVHcloud's
+  and OpenRouter's lists come live from the service; Groq's, OpenAI's and Mistral's once
+  your key is saved. The published list is read at most once a day, while AI is on and
+  when you open a model list; these requests carry the app's name and version and nothing
+  about your work. See Privacy in the user guide to switch it off.
+- **Stop for theme assignment.** Assigning records to themes with AI can be stopped; what
+  was assigned is kept. Pre-qualifying again asks about every record you have not assigned
+  yourself.
+
+### Changed
+- **A Claude subscription model picked in an earlier version now follows its family.**
+  Claude Sonnet 5 becomes *Claude Sonnet, always the newest* (Sonnet 5.5 today), and the
+  same for Haiku, Opus and Fable. To stay on a fixed version, pick it again in the list
+  (Claude Fable 5 is listed again for that).
+- **The default for an Anthropic key is now Claude Haiku, always the newest** (Haiku 5.5
+  today; it was Haiku 4.5).
+- After a move to a newer model, running an analysis again pays for its AI steps again:
+  saved AI answers are kept per model.
+- **Mistral** has issued no free keys since September 2026. A key you have still runs the
+  Ministral models. When a service has no allowance left, the window that says so names a
+  free service you are not already on.
+- In a review, the screening log records for each record the model that answered (with
+  OpenRouter's *Any free model*, the model it picked, which can differ from record to
+  record; cite every model the PRISMA report lists). An analysis records the model it
+  asked for: pick a named model for work you will cite.
+- The chronicle's narration script is written by your Claude subscription only when AI is
+  on with the subscription chosen; otherwise the built-in script is used.
+
+### Fixed
+- **Cancel stops an analysis when the AI step under way ends.** Before, the remaining
+  steps of the main AI pass ran, about 20 minutes on a free service.
+- **A busy free service no longer piles up waits.** After three waits a request is
+  reported once, and that service and model are not asked again for ten minutes: the rest
+  of an analysis, a screening or a theme run stops instead of waiting it out again. Stop
+  takes effect when the request under way ends (on a busy free service, after its waits:
+  a few minutes at most), and no further attempt is made.
+- **The relevance screen fits the model's answer.** On a model that writes short answers
+  (Groq's Qwen), every group of records came back cut off and the screen reported every
+  record on-topic. Records without a readable verdict are now counted apart in the reports,
+  the Overview and the CSV, and said to be kept.
+- **Exports open safely in Excel.** A cell that began with `=`, `+`, `-` or `@` (also after
+  a `;` or a line break) in the retrieval manifest (Excel and CSV), the records CSV and the
+  relevance screening CSV could be read by a spreadsheet as a formula. Such a cell is now
+  written as text: an apostrophe goes in front of it, which other programs show and
+  bibliosense removes when it reads the file back. The manifest links a record only to its
+  DOI page (every spelling of doi.org now works) and has no blank row after each record.
+- **Half a character in a title no longer stops the analysis.** A corpus in CSL JSON, or the
+  catalogue of cited works beside it, can hold half of a two-part character (an emoji or a
+  rare symbol) where its source cut a title or an abstract. When the Word report printed
+  that title, the analysis stopped. The broken half is now read as a visible placeholder
+  sign.
+- **No empty folder is left beside your corpus** when an analysis writes no file there, or
+  is cancelled. A folder you chose yourself is never removed.
+- **An imported review keeps no path of the sender's computer** (their downloads folder,
+  library file or corpus), and a path in it is never opened while importing: the review
+  opens with its own copies, and you choose the files on your computer.
+- **The standalone dashboard file**, when you ask for it: the hover box of an author,
+  institution, country, co-citation or coupling node showed the name of the keyword
+  cluster with the same number; a DOI that arrived already escaped made a broken link;
+  a country node that the country table names differently showed no records.
+
 ## 0.7.9 (2026-10)
 
 A small release. One file is no longer written unless you ask for it, two things that

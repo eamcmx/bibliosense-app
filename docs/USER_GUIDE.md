@@ -1,6 +1,6 @@
 # bibliosense — User Guide
 
-**Version 0.7.9 · Windows 10/11 (64‑bit)**
+**Version 0.8.0 · Windows 10/11 (64‑bit)**
 
 This guide takes you from a fresh install to your first complete analysis, your
 first PRISMA‑screened core corpus, and your first Chronicle video. Every section is
@@ -12,9 +12,9 @@ a short checklist of what to click and what to expect.
 
 Pick one (both are the same app):
 
-- **`bibliosense_0.7.9_x64-setup.exe`**: standard installer; adds a Start‑menu
+- **`bibliosense_0.8.0_x64-setup.exe`**: standard installer; adds a Start‑menu
   shortcut. Best for most users.
-- **`bibliosense_0.7.9_x64_en-US.msi`**: for IT‑managed machines.
+- **`bibliosense_0.8.0_x64_en-US.msi`**: for IT‑managed machines.
 
 > **First launch may show a Windows SmartScreen notice** (the app isn’t
 > code‑signed yet). Click **More info → Run anyway**.
@@ -49,22 +49,53 @@ You also get a **free 30‑day evaluation** — full functionality, no feature
 gates. After that, a license key unlocks continued use (see §9).
 
 ### (Optional) Turn on AI
-AI features — narrative report writing, relevance triage, screening
-assistance, the in‑app assistant — are optional and use **your own** provider
-key.
+AI features (narrative report writing, relevance triage, screening
+assistance, the in‑app assistant) are optional. You do not need a key to try
+them.
 
 1. Open **Settings** (the gear, top‑right) or the **AI Enhancement** panel.
-2. Choose a provider (OpenAI, Anthropic, or **Mistral** — Mistral has a capable
-   free tier), paste your API key, and **Validate**. Validate checks two things:
-   that the key is accepted, and that the selected model answers on your
-   account (if the key is fine but the model is not included in your plan, it
-   says so). The model list is fetched live from each vendor, with the
-   recommended picks first (cheap / mid-tier / frontier) and the default marked,
-   so new models show up as soon as they ship.
-3. Toggle AI on. You can switch provider/model anytime from the header.
+2. Choose a service:
+   - **OVHcloud**: free, with no key and no account. It answers two requests a
+     minute for each model, shared by everyone on the same network address (a
+     campus or office network counts as one), so an analysis with AI takes about
+     half an hour (the relevance screen adds about 25 minutes per 1,000 records)
+     and screening about 30 seconds a record; on a shared network expect longer.
+     Press **Check that it answers**.
+   - **Groq** (free key): answers quickly but admits 8,000 tokens a minute for
+     each model, so calls are spaced (about 10 seconds a screened record, a minute
+     for each group of 20 in the relevance screen); 1,000 requests a day for each
+     model. A request above 8,000 tokens is refused: with it the four narratives of
+     the full report, the research‑gap digest, the assistant and Suggest themes
+     (above about 25 records) fail, and so can document types when many records
+     have no type.
+   - **OpenRouter** (free key): 50 requests a day on its free models, enough for
+     small jobs only (one analysis with AI needs about 60). Its default, *Any free
+     model*, lets OpenRouter pick a free model that is up; pick a named model if
+     you need to cite one. OpenRouter passes your text on to the model's host.
+   - **Claude (subscription)**, through the Claude Code app you are signed in to.
+   - **OpenAI**, **Anthropic** or **Mistral** with your own key (Mistral has
+     issued no free keys since September 2026; a key you have still works).
 
-Without a key, all the core analysis still works — AI just adds the written
-narrative and assistance on top.
+   For a key, paste it and press **Validate**. Validate checks two things: that
+   the key is accepted, and that the selected model answers on your account (if
+   the key is fine but the model is not included in your plan, it says so). The
+   settings link to the page where each free key is made.
+3. Toggle AI on. You can switch service or model anytime from the header.
+
+**Model lists stay current.** The Claude lists start with *always the newest*
+entries (Haiku, Sonnet, Opus, Fable), and the note under the list says which model
+each is today. When a newer model comes out, bibliosense adds it to the list of
+models it publishes (`catalog/models.json` in this repository), and your copy uses
+it within a day, without an update. Fixed versions follow, for a report that must
+stay on one model (an earlier pick of Claude Sonnet 5 now follows the newest
+Sonnet: pick the version again to keep it). OVHcloud's and OpenRouter's lists come
+live from the service; Groq's, OpenAI's and Mistral's once your key is saved. In a
+review, the screening log records for each record the model that answered (with
+*Any free model* it can differ from record to record; cite every model the PRISMA
+report lists); an analysis records the model it asked for.
+
+Without AI, all the core analysis still works: AI adds the written narrative and
+assistance on top.
 
 ---
 
@@ -142,7 +173,9 @@ verdict (kept and excluded) stays visible: the **Overview tab’s “AI relevanc
 screening” card** shows the split, the reasoning behind each exclusion, and an
 **Export‑CSV** button for the complete screening; the report opens with the same
 identified → excluded → analysed counts. Screening a large corpus (many hundreds
-of records) takes a few minutes, with the progress count moving throughout.
+of records) takes a few minutes with the Claude subscription or a paid key, and
+about 25 minutes per 1,000 records on OVHcloud, with the progress count moving
+throughout.
 
 ### Export
 From the report/output area you can save:
@@ -239,6 +272,25 @@ explain a figure. It answers from your loaded corpus.
   you enable them**, using credentials you supply; live database searches run when
   you start them.
 - API keys are stored in **Windows Credential Manager**, never in plain text.
+- **AI services.** When AI is on, each step sends what it needs from your corpus
+  (titles, abstracts, keywords, author names, institutions, venues, years,
+  countries, cluster assignments and citation counts; your research question and
+  search queries; in a review, also its questions and criteria) to the service you
+  chose, directly from your computer: bibliosense has no server of its own.
+  OpenRouter passes your text on to the host of the model. The free services
+  (OVHcloud, Groq, OpenRouter) have their own terms: read them before you send
+  unpublished work. The chronicle's narration script is written by your Claude
+  subscription only when AI is on with the subscription chosen.
+- **Chronicle voice.** A chronicle with a neural voice sends its narration text to Microsoft's online read-aloud service to be spoken (no key, no account); pick *Offline voice* to keep it on your computer.
+- **The list of AI models.** While AI is on, and when you open a model list, the
+  app reads the list of models published in this repository (`catalog/models.json`),
+  at most once a day, and, for OVHcloud or OpenRouter, that service's public list of
+  models. These requests carry the app's name and version (and, as any web request,
+  your network address), nothing about your work. To stop the published list, set the
+  Windows environment variable `BIBLIOSENSE_MODEL_CATALOG` to `off` and restart the
+  app; the lists built into your version are then used (the services' own lists are
+  still read when their model list is shown: OVHcloud's and OpenRouter's, and that of
+  a service whose key you saved).
 - **Cited works (on by default).** To print the works your corpus cites most as full
   references, the app sends the DOI, the Scopus or arXiv number, or the title (with
   the first author's surname) of up to 45 of them to OpenAlex, arXiv, Crossref,
@@ -259,9 +311,9 @@ explain a figure. It answers from your loaded corpus.
 |---|---|
 | **SmartScreen blocks first launch** | *More info → Run anyway* (the app isn’t code‑signed yet). |
 | **A database lane won’t run live** | PubMed needs no key; **Scopus needs your Scopus API key** (Settings gear). Some keys only return full records on a subscribing campus network — switch that lane to browser‑assisted instead. |
-| **AI features greyed out** | Add and **Test** a provider key, then toggle AI on. |
+| **AI features greyed out** | Choose a service (OVHcloud needs no key), then toggle AI on. |
 | **A cited work shows "Abstract not retrieved: a lookup service did not answer..."** | The catalogue was busy or its shared daily allowance was spent. Press **Refresh figures** in the Report tab later, or add a free OpenAlex key (Settings gear) and open the report again. |
-| **Large corpus feels slow** | 8 GB RAM is recommended for >1000 records; analysis is heaviest on first run. With relevance screening on, a several‑hundred‑record corpus takes a few minutes for the triage pass alone — the progress count keeps moving throughout. |
+| **Large corpus feels slow** | 8 GB RAM is recommended for >1000 records; analysis is heaviest on first run. With relevance screening on, a several‑hundred‑record corpus takes a few minutes for the triage pass alone with the Claude subscription or a paid key, and about 25 minutes per 1,000 records on OVHcloud; the progress count keeps moving throughout. |
 
 ---
 

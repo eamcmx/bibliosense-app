@@ -1,0 +1,88 @@
+{
+  "schema": "bibliosense.models/1",
+  "updated": "2026-10-24",
+  "about": "The AI models bibliosense offers. Installed copies read this file at most once a day; nothing is sent but the request for the file.",
+  "providers": {
+    "claude_cli": {
+      "newest": {
+        "haiku": "claude-haiku-5-5",
+        "sonnet": "claude-sonnet-5-5",
+        "opus": "claude-opus-5-5",
+        "fable": "claude-fable-5-1"
+      }
+    },
+    "anthropic": {
+      "newest": {
+        "haiku": "claude-haiku-5-5",
+        "sonnet": "claude-sonnet-5-5",
+        "opus": "claude-opus-5-5",
+        "fable": "claude-fable-5-1"
+      }
+    },
+    "ovh": {
+      "models": [
+        {
+          "id": "gpt-oss-120b",
+          "label": "gpt-oss 120B",
+          "tier": "mid"
+        },
+        {
+          "id": "Mistral-Small-3.2-24B-Instruct-2506",
+          "label": "Mistral Small 3.2 24B",
+          "tier": "cheap"
+        },
+        {
+          "id": "Meta-Llama-3_3-70B-Instruct",
+          "label": "Llama 3.3 70B",
+          "tier": "mid"
+        },
+        {
+          "id": "gpt-oss-20b",
+          "label": "gpt-oss 20B",
+          "tier": "cheap"
+        }
+      ],
+      "default": "gpt-oss-120b"
+    },
+    "groq": {
+      "models": [
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "gpt-oss 120B",
+          "tier": "mid"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "gpt-oss 20B",
+          "tier": "cheap"
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "label": "Qwen3.8 27B (preview)",
+          "tier": "mid"
+        }
+      ],
+      "default": "openai/gpt-oss-120b"
+    },
+    "openrouter": {
+      "models": [
+        {
+          "id": "openrouter/free",
+          "label": "Any free model (OpenRouter picks)",
+          "tier": "mid"
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b:free",
+          "label": "Nemotron 3 Super 120B (free)",
+          "tier": "mid"
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "label": "Gemma 4 31B (free)",
+          "tier": "mid"
+        }
+      ],
+      "default": "openrouter/free"
+    }
+  }
+}
