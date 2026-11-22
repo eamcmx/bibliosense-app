@@ -124,8 +124,8 @@ assistance on top.
 
 ## 4. Bibliometric analysis
 
-1. In **Bibliometric** mode, drop in your records (a Scopus / Web of Science /
-   Lens / OpenAlex export, or the corpus Research Pilot built).
+1. In **Bibliometric** mode, drop in your records (a Scopus, Web of Science or
+   IEEE Xplore export, or the corpus Research Pilot built).
 2. Review the **Corpus ready** summary (record count, year range, whether cited
    references are included), adjust analysis settings if needed (the options
    include *Research question this corpus was searched for*, used by the AI

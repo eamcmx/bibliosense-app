@@ -31,7 +31,7 @@
 
 bibliosense is a single Windows application that does the work research teams normally spread across half a dozen tools and a week of manual effort:
 
-- **Build the corpus** — search PubMed and Scopus directly from inside the app (or import your own export from Scopus, Web of Science, Lens, or OpenAlex). An AI assistant drafts and tunes each database query against the live result count until it lands at a sensible size.
+- **Build the corpus** — search PubMed and Scopus directly from inside the app (or import your own export from Scopus, Web of Science or IEEE Xplore). An AI assistant drafts and tunes each database query against the live result count until it lands at a sensible size.
 - **Run the analysis** — keyword co‑occurrence maps, author / institution / country collaboration networks, citation impact, thematic maps, research‑front detection, source productivity, and a fully written, source‑grounded narrative report.
 - **Tell the story** — export a narrated “Chronicle” video that animates how your field evolved year by year: rising keywords, emerging authors and institutions, shifting themes, and the growing citation network.
 - **Curate the core corpus for your review** — PRISMA 2020 identification + **AI‑assisted, human‑corroborated** screening (agreement reported as **Cohen’s κ**), open‑access full‑text retrieval, theme classification, and a publishable PRISMA flow diagram. bibliosense takes you to the screened, organised corpus your literature review is *built on* — the reading, synthesis, and writing stay yours.
