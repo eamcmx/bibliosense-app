@@ -9,7 +9,70 @@
         "sonnet": "claude-sonnet-5-5",
         "opus": "claude-opus-5-5",
         "fable": "claude-fable-5-1"
-      }
+      },
+      "models": [
+        {
+          "id": "newest:haiku",
+          "label": "Claude Haiku, always the newest",
+          "tier": "cheap"
+        },
+        {
+          "id": "newest:sonnet",
+          "label": "Claude Sonnet, always the newest",
+          "tier": "mid"
+        },
+        {
+          "id": "newest:opus",
+          "label": "Claude Opus, always the newest",
+          "tier": "frontier"
+        },
+        {
+          "id": "newest:fable",
+          "label": "Claude Fable, always the newest",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Claude Sonnet 5.5",
+          "tier": "mid"
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "label": "Claude Fable 5.1",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5",
+          "tier": "cheap"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "label": "Claude Haiku 4.5",
+          "tier": "cheap"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "label": "Claude Sonnet 5",
+          "tier": "mid"
+        },
+        {
+          "id": "claude-opus-5",
+          "label": "Claude Opus 5",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-fable-5",
+          "label": "Claude Fable 5",
+          "tier": "frontier"
+        }
+      ],
+      "default": "newest:sonnet"
     },
     "anthropic": {
       "newest": {
@@ -17,7 +80,55 @@
         "sonnet": "claude-sonnet-5-5",
         "opus": "claude-opus-5-5",
         "fable": "claude-fable-5-1"
-      }
+      },
+      "models": [
+        {
+          "id": "newest:haiku",
+          "label": "Claude Haiku, always the newest",
+          "tier": "cheap"
+        },
+        {
+          "id": "newest:sonnet",
+          "label": "Claude Sonnet, always the newest",
+          "tier": "mid"
+        },
+        {
+          "id": "newest:opus",
+          "label": "Claude Opus, always the newest",
+          "tier": "frontier"
+        },
+        {
+          "id": "newest:fable",
+          "label": "Claude Fable, always the newest",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Claude Sonnet 5.5",
+          "tier": "mid"
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "label": "Claude Fable 5.1",
+          "tier": "frontier"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5",
+          "tier": "cheap"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "label": "Claude Haiku 4.5",
+          "tier": "cheap"
+        }
+      ],
+      "default": "newest:haiku"
     },
     "ovh": {
       "models": [

@@ -1,0 +1,29 @@
+name: Model list
+
+# Installed copies of bibliosense read catalog/models.json once a day. This job
+# keeps its Claude entries on the models Anthropic currently lists.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-list
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 .github/scripts/update_models.py
+      - name: Commit the list if it changed
+        run: |
+          git diff --quiet -- catalog/models.json && exit 0
+          git config user.name "Emmanuel A. Merchán-Cruz"
+          git config user.email "162845046+eamcmx@users.noreply.github.com"
+          git commit -m "Model list: checked against Anthropic's current models" -- catalog/models.json
+          git push
