@@ -12,7 +12,7 @@
 &nbsp;
 ![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-555?style=for-the-badge)
 &nbsp;
-![Version](https://img.shields.io/badge/version-0.8.0-16a34a?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.8.4-16a34a?style=for-the-badge)
 &nbsp;
 ![License](https://img.shields.io/badge/license-Proprietary%20%C2%B7%2030--day%20trial-orange?style=for-the-badge)
 
@@ -33,6 +33,7 @@ bibliosense is a single Windows application that does the work research teams no
 
 - **Build the corpus** — search PubMed and Scopus directly from inside the app (or import your own export from Scopus, Web of Science or IEEE Xplore). An AI assistant drafts and tunes each database query against the live result count until it lands at a sensible size.
 - **Run the analysis** — keyword co‑occurrence maps, author / institution / country collaboration networks, citation impact, thematic maps, research‑front detection, source productivity, and a fully written, source‑grounded narrative report.
+- **Look at the patents** *(optional)*: with your own free key from the European Patent Office, search patent families, get a patent report, and see which papers of your corpus the patents cite.
 - **Tell the story** — export a narrated “Chronicle” video that animates how your field evolved year by year: rising keywords, emerging authors and institutions, shifting themes, and the growing citation network.
 - **Curate the core corpus for your review** — PRISMA 2020 identification + **AI‑assisted, human‑corroborated** screening (agreement reported as **Cohen’s κ**), open‑access full‑text retrieval, theme classification, and a publishable PRISMA flow diagram. bibliosense takes you to the screened, organised corpus your literature review is *built on* — the reading, synthesis, and writing stay yours.
 
@@ -45,10 +46,10 @@ Your library, your analyses and your records are stored **on your machine**, and
 ## Why it’s different
 
 - **From question to corpus, in‑app.** Most tools start *after* you’ve already built a messy spreadsheet of search results. bibliosense helps you design the search itself — live, against real database counts — then fetches the records for you.
-- **Defensible by default.** Every search, every count, every screening decision is recorded for a reproducible PRISMA appendix. The bibliometric narrative report grounds each statement in the actual records you provided — no invented numbers.
+- **Defensible by default.** Every search, every count, every screening decision is recorded for a reproducible PRISMA appendix. The bibliometric narrative report grounds each statement in the actual records you provided, and an Excel workbook lets you recount the numbers it prints.
 - **Human agency is the gate, not an afterthought.** AI accelerates the screening — it never gets the final say. You corroborate a sample of its decisions, and bibliosense scores the **AI‑to‑human agreement (Cohen’s κ)** and writes it straight into your PRISMA report. It’s a human‑in‑the‑loop checkpoint that keeps *you* in command of the evidence base — and makes your screening auditable and the corpus genuinely defensible.
 - **Your field becomes a film.** No competing tool turns a literature corpus into a narrated documentary of how the field changed over time. It’s the difference between a report nobody opens and a short story a committee remembers.
-- **Private by default, AI when you want it.** The analysis is computed on your machine and completes without a connection. AI features are optional: a free service with no key, a free key, your Claude subscription or your own provider key, and your records go to the service you chose (OpenRouter passes them on to the model's host). Two requests happen on their own: the lookup of the works your corpus cites and, while AI is on, a daily read of the public list of AI models. Neither sends any of your records, and both can be switched off.
+- **Private by default, AI when you want it.** The analysis is computed on your machine and completes without a connection. AI features are optional: a free key, your Claude subscription or your own provider key, and your records go to the service you chose (OpenRouter passes them on to the model's host). Two requests happen on their own: the lookup of the works your corpus cites and, while AI is on, a daily read of the public list of AI models. Neither sends any of your records, and both can be switched off.
 
 ---
 
@@ -60,8 +61,8 @@ Pick **one**; both are the same app:
 
 | Download | Best for | Notes |
 |---|---|---|
-| **`bibliosense_0.8.0_x64-setup.exe`** | Most users | Standard installer · Start‑menu shortcut |
-| **`bibliosense_0.8.0_x64_en-US.msi`** | IT‑managed machines | Enterprise/MSI deployment |
+| **`bibliosense_0.8.4_x64-setup.exe`** | Most users | Standard installer · Start‑menu shortcut |
+| **`bibliosense_0.8.4_x64_en-US.msi`** | IT‑managed machines | Enterprise/MSI deployment |
 
 > **First launch may show a Windows SmartScreen notice** because the app isn’t code‑signed yet (on the roadmap). Click **More info → Run anyway**.
 
@@ -70,10 +71,10 @@ Pick **one**; both are the same app:
 |  |  |
 |---|---|
 | **OS** | Windows 10 / 11 (64‑bit) |
-| **Disk** | ~250 MB + space for your data |
+| **Disk** | ~350 MB + space for your data |
 | **RAM** | 4 GB minimum · 8 GB recommended for large corpora |
 | **Internet** | Needed for AI features, live database searches, online full‑text retrieval, the lookup of cited works and a chronicle's neural voice. The analysis itself runs without a connection |
-| **AI** *(optional)* | Free with no key (OVHcloud), free with a key (Groq, OpenRouter), your Claude subscription, or your own OpenAI, Anthropic or Mistral key |
+| **AI** *(optional)* | Your Claude subscription, your own OpenAI, Anthropic or Mistral key, or a free key (Groq, OpenRouter) with daily limits. OVHcloud needs no key but now answers very few requests |
 
 You do **not** need any developer tools installed.
 
@@ -107,7 +108,7 @@ See **[LICENSE](LICENSE)** for the full terms. In short: all rights reserved; th
 If bibliosense supported your study, please cite the software **and** disclose the AI‑assisted steps (your provider/model and the validation κ). GitHub's **“Cite this repository”** button (from [`CITATION.cff`](CITATION.cff)) gives this in APA/BibTeX too.
 
 **Software citation (APA):**
-Merchán‑Cruz, E. A. (2026). *bibliosense* (Version 0.8.0) [Computer software]. https://github.com/eamcmx/bibliosense-app
+Merchán‑Cruz, E. A. (2026). *bibliosense* (Version 0.8.4) [Computer software]. https://github.com/eamcmx/bibliosense-app
 
 **BibTeX:**
 ```bibtex
@@ -115,13 +116,13 @@ Merchán‑Cruz, E. A. (2026). *bibliosense* (Version 0.8.0) [Computer software]
   author  = {Merchán-Cruz, Emmanuel A.},
   title   = {bibliosense},
   year    = {2026},
-  version = {0.8.0},
+  version = {0.8.4},
   url     = {https://github.com/eamcmx/bibliosense-app}
 }
 ```
 
 **Suggested methods / acknowledgement note** (adapt the bracketed values):
-> The bibliographic search and title/abstract screening were performed with the aid of *bibliosense* v0.8.0 (Merchán‑Cruz, 2026), which uses a large‑language‑model classifier to triage records against author‑defined inclusion/exclusion criteria through a configurable provider API (here, **[service and model, for example OVHcloud, gpt-oss-120b; the records export lists them per record as screening_provider and screening_model; cite every model the PRISMA report lists]**). AI suggestions were treated as provisional: a stratified random sample of **N = [n] ([x]%)**, half of it drawn from the records the AI excluded, was independently re‑screened with the AI’s verdicts hidden, giving an inter‑rater agreement of **Cohen’s κ = [value] ([interpretation])** between the AI and the human reviewer. Final inclusion decisions rested with the author(s); the full search strategy and screening counts are reported following PRISMA 2020.
+> The bibliographic search and title/abstract screening were performed with the aid of *bibliosense* v0.8.4 (Merchán‑Cruz, 2026), which uses a large‑language‑model classifier to triage records against author‑defined inclusion/exclusion criteria through a configurable provider API (here, **[service and model, for example OVHcloud, gpt-oss-120b; the records export lists them per record as screening_provider and screening_model; cite every model the PRISMA report lists]**). AI suggestions were treated as provisional: a stratified random sample of **N = [n] ([x]%)**, half of it drawn from the records the AI excluded, was independently re‑screened with the AI’s verdicts hidden, giving an inter‑rater agreement of **Cohen’s κ = [value] ([interpretation])** between the AI and the human reviewer. Final inclusion decisions rested with the author(s); the full search strategy and screening counts are reported following PRISMA 2020.
 
 Please state the AI **provider and model** and the validation **κ**, and follow your venue’s policy on AI‑assisted tools.
 

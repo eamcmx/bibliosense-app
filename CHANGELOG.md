@@ -2,6 +2,91 @@
 
 All notable user-facing changes. Dates are release dates.
 
+## 0.8.4 (2026-12)
+
+Several research questions in one search, Excel workbooks that let you check what the
+reports say, a patent search, and corrected statistics. Versions 0.8.1 to 0.8.3 were not
+published: everything since 0.8.0 is listed here.
+
+### New
+- **Several research questions.** *Help me shape a question* proposes three questions and
+  you can tick one, two or all of them, edit them, or add your own, one per line. Each
+  database gets one search written to cover them all, the relevance screen keeps a paper
+  that fits any of them, the reports list every question, and *Start Literature Review*
+  carries them over. Very different questions are better served by separate searches.
+- **Evidence workbook (Excel).** Report tab, *Evidence workbook*: the numbers and
+  statements the report prints, each with its place in the text and the rule behind it.
+  Counted numbers carry a live formula that recounts them from the records. The PRISMA
+  Word and PDF exports save one beside the file. A copy for sharing leaves the abstracts
+  out.
+- **Audits for the other outputs, in Excel.** The Research Pilot writes one for the search
+  each time you consolidate, a narrated chronicle gets one beside the video, and the
+  assistant can save a conversation with its audit.
+- **AI statements checked against the paper.** With AI on, a statement in the analysis
+  report that rests on one paper is read against that paper's abstract. A sentence the
+  abstract does not support is taken out and a note says so. The check is made by the AI
+  service you chose, so read the statements you intend to publish.
+- **Patents.** With your own free key and secret from the European Patent Office's Open
+  Patent Services, bibliosense drafts a patent search with AI, fetches up to 2,000 patent
+  families, and writes a patent report with its workbook, including the papers of your
+  corpus that the patents cite. In a review, patents can be screened and shown in the
+  PRISMA diagram as records found by other methods.
+- **Sign in to Claude from the app.** When the Claude Code login has expired, *Sign in to
+  Claude* opens the sign-in.
+- **Optional NCBI key**, for faster PubMed requests.
+
+### Changed
+- The assistant works from fuller tables of your analysis. A line under each reply says
+  which of its figures were found in the data, worked out from it, not checked or not
+  found. Conversations about a saved analysis are kept on your computer with that
+  analysis and deleted with it.
+- The built-in list of Claude models has Opus 5.6, Sonnet 5.6 and Fable 5.2. It is used
+  when the published list cannot be read.
+- While a validation sample is open, a review stays on the Screening step.
+- *Open in Word* is gone from the Report tab. Use *Save a copy* to edit a report.
+- Network and thematic figures were redrawn: works are labelled by author and year, and
+  labels are placed where they fit.
+
+### Corrected statistics
+Run an analysis again before you use its numbers in a manuscript.
+- **Lotka's law** is fitted by maximum likelihood. The earlier test rejected most samples
+  that follow the law.
+- **Eras**: steady growth is one era. It was always cut in two.
+- **The unfinished year** is the year the corpus was searched, not the year the analysis
+  runs in. The m-index stops at that year too.
+- **Citation counts** the service did not give are unknown, no longer 0.
+- **Countries and institutions**: US state codes are not read as countries (TN as Tunisia),
+  and an institution whose name ends in its country is kept (National University of
+  Singapore).
+- **Cited works** listed with their authors in either order are one work, and two papers
+  filed under one reference key are two.
+- **Acronyms** are joined to a full term only when your records write it out.
+
+### Fixed
+- A paper listed twice in one export disappeared from the analysis; it is kept once.
+- Duplicates without a DOI are merged when title and first author agree and the year is the
+  same, or one apart in the same journal. One article registered under two DOIs is one
+  record.
+- Works cited in CSV exports are named in full in the report. Consolidate an earlier
+  search again to see them.
+- The chronicle's neural voice works again. Microsoft's read-aloud service had stopped
+  answering the version bibliosense used, and videos fell back to the offline voice.
+- The title on the PRISMA PDF cover no longer prints over the line above it, and a long
+  title stays on the page.
+- Long steps report their progress and can be stopped, and a stopped engine is restarted.
+- CSV files saved with semicolons load, and a file that is not a bibliographic export is
+  refused with a reason.
+
+### Known limits
+- The audit of a search can say FAIL when a duplicate was removed while one export was
+  being loaded, although the counts are right.
+- **OVHcloud, the free AI service a new copy starts with, now answers very few requests.**
+  On 23 December 2026, on the connection we tested, it answered one request for each model
+  and then refused more until the new year. The app still says two a minute. Choose another
+  service in Settings: a Claude subscription, your own key, or a free Groq key. This
+  affects 0.8.0 too.
+- Groq's free key now allows 100 requests a day for each model, about one analysis with AI.
+
 ## 0.8.0 (2026-10)
 
 AI with no key and no account, model lists that keep up with new models, and fixes to

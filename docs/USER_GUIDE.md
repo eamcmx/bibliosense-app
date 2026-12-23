@@ -1,6 +1,6 @@
 # bibliosense — User Guide
 
-**Version 0.8.0 · Windows 10/11 (64‑bit)**
+**Version 0.8.4 · Windows 10/11 (64‑bit)**
 
 This guide takes you from a fresh install to your first complete analysis, your
 first PRISMA‑screened core corpus, and your first Chronicle video. Every section is
@@ -12,9 +12,9 @@ a short checklist of what to click and what to expect.
 
 Pick one (both are the same app):
 
-- **`bibliosense_0.8.0_x64-setup.exe`**: standard installer; adds a Start‑menu
+- **`bibliosense_0.8.4_x64-setup.exe`**: standard installer; adds a Start‑menu
   shortcut. Best for most users.
-- **`bibliosense_0.8.0_x64_en-US.msi`**: for IT‑managed machines.
+- **`bibliosense_0.8.4_x64_en-US.msi`**: for IT‑managed machines.
 
 > **First launch may show a Windows SmartScreen notice** (the app isn’t
 > code‑signed yet). Click **More info → Run anyway**.
@@ -26,6 +26,10 @@ Credential Manager — nothing is written elsewhere.
 > the report. Analyses saved by earlier versions open with a **Legacy** badge;
 > re-run them to get the corrected numbers, and regenerate any report you
 > intend to use in a manuscript. The release notes list the affected sections.
+>
+> **Upgrading from 0.8.0 or earlier?** 0.8.4 corrects several statistics (Lotka's law, eras,
+> the unfinished year, countries and institutions, cited works). Re-run an analysis before
+> you use its numbers in a manuscript. The [changelog](../CHANGELOG.md) lists them.
 >
 > **Upgrading from 0.7.5?** Open the Report tab of a saved analysis to see its
 > cited works as full references. Its numbers do not change until it is re-run:
@@ -50,26 +54,26 @@ gates. After that, a license key unlocks continued use (see §9).
 
 ### (Optional) Turn on AI
 AI features (narrative report writing, relevance triage, screening
-assistance, the in‑app assistant) are optional. You do not need a key to try
-them.
+assistance, the in‑app assistant) are optional. For regular use, choose a Claude
+subscription, your own key, or a free Groq key.
 
 1. Open **Settings** (the gear, top‑right) or the **AI Enhancement** panel.
 2. Choose a service:
-   - **OVHcloud**: free, with no key and no account. It answers two requests a
-     minute for each model, shared by everyone on the same network address (a
-     campus or office network counts as one), so an analysis with AI takes about
-     half an hour (the relevance screen adds about 25 minutes per 1,000 records)
-     and screening about 30 seconds a record; on a shared network expect longer.
-     Press **Check that it answers**.
+   - **OVHcloud**: free, with no key and no account, and the service a new copy starts
+     with. Do not count on it for an analysis: its documentation allows two requests a
+     minute for each model, but on 23 December 2026, on the connection we tested, it
+     answered one request for each model and then refused more until the new year.
+     **Check that it answers** uses up a request too.
    - **Groq** (free key): answers quickly but admits 8,000 tokens a minute for
      each model, so calls are spaced (about 10 seconds a screened record, a minute
-     for each group of 20 in the relevance screen); 1,000 requests a day for each
-     model. A request above 8,000 tokens is refused: with it the four narratives of
+     for each group of 20 in the relevance screen); 100 requests a day for each
+     model (Groq's published limit in December 2026), so about one analysis with AI a
+     day. A request above 8,000 tokens is refused: with it the four narratives of
      the full report, the research‑gap digest, the assistant and Suggest themes
      (above about 25 records) fail, and so can document types when many records
      have no type.
    - **OpenRouter** (free key): 50 requests a day on its free models, enough for
-     small jobs only (one analysis with AI needs about 60). Its default, *Any free
+     small jobs only (one analysis with AI can use them all). Its default, *Any free
      model*, lets OpenRouter pick a free model that is up; pick a named model if
      you need to cite one. OpenRouter passes your text on to the model's host.
    - **Claude (subscription)**, through the Claude Code app you are signed in to.
@@ -102,9 +106,13 @@ assistance on top.
 ## 3. Research Pilot — let the app build your corpus
 
 1. Choose **Research Pilot** and type your research question (or a rough topic —
-   it can suggest sharper candidate questions; the one you pick, alongside every
-   candidate it proposed, is recorded in the eventual report so the search
-   strategy is fully documented from idea to final question).
+   *Help me shape a question* proposes three; tick one, two or all of them, edit
+   them, or add your own, one per line; the ones you pick, alongside every
+   candidate it proposed, are recorded in the eventual report so the search
+   strategy is fully documented from idea to final question). With several
+   questions, each database gets one search written to cover them all; check that
+   it does before you use it. Very different questions are better served by
+   separate searches.
 2. **PubMed** runs live and credential‑free. For **Scopus**, add your Scopus API
    key once via the **Settings gear → Search‑database API keys** (also IEEE if
    you have it); Scopus then runs live too — or switch it to **browser‑assisted**
@@ -118,6 +126,9 @@ assistance on top.
    into one corpus, with every search recorded for your PRISMA appendix. Use
    **Save corpus to…** to keep a copy of the corpus file in a folder you choose
    (it is refreshed whenever you re-consolidate); **Show in folder** opens it.
+   Consolidating also writes a **Fact-check audit (Excel)** of the search. It can
+   say FAIL when a duplicate was removed while one export was being loaded,
+   although the counts are right: the Checker sheet names the difference.
 5. Continue straight into **Bibliometric analysis** or a **Literature Review**.
 
 ---
@@ -142,6 +153,8 @@ assistance on top.
    was given: a paragraph that cites a value absent from them is regenerated
    once and otherwise withheld with a visible note, and the report ends with an
    *AI generation log* (model, date and prompt version for each paragraph).
+   A statement that rests on one paper is also read against that paper's abstract by the AI service you
+   chose; a sentence the abstract does not support is taken out, with a note.
 
 ### Cited works in full
 The works your corpus cites most are printed as full references wherever the
@@ -173,18 +186,38 @@ verdict (kept and excluded) stays visible: the **Overview tab’s “AI relevanc
 screening” card** shows the split, the reasoning behind each exclusion, and an
 **Export‑CSV** button for the complete screening; the report opens with the same
 identified → excluded → analysed counts. Screening a large corpus (many hundreds
-of records) takes a few minutes with the Claude subscription or a paid key, and
-about 25 minutes per 1,000 records on OVHcloud, with the progress count moving
-throughout.
+of records) takes a few minutes with the Claude subscription or a paid key. A free
+service is slower, and its daily limit can stop the screen part-way.
 
 ### Export
 From the report/output area you can save:
 - **Word (.docx)** and **Markdown** reports,
+- the **Evidence workbook** (Excel): the numbers and statements of the report, each
+  with the rule behind it; counted numbers carry a formula that recounts them from
+  the records. *Leave the abstracts out* writes a copy for sharing,
 - a standalone **dashboard page** (`dashboard.html`, beside the Word report) when you
   switch it on in the analysis settings (Outputs) before you run the analysis; the
   switch is off again when the app starts,
 - figures as images,
 - and (see §6) a **Chronicle video**.
+
+---
+
+### Patents (optional)
+The **Patents** tab searches patents on your research question. You need your own free
+key and secret from the European Patent Office: register at developers.epo.org, add an
+app, wait for its approval, and paste both under **Settings gear → Search‑database API
+keys**. The key has a weekly allowance.
+
+1. The AI drafts the search and adjusts it to the number of results; you can edit it.
+2. Fetch the patents (up to 2,000 families; the look-up of patent families stops after 20
+   minutes, so in a large set some patents are left without it: the app shows how
+   many got an answer).
+3. **Write patent report** saves a Word report and its Excel workbook. It includes the
+   papers of your corpus that the patents cite.
+
+In a review, the PRISMA step has the same panel: patents can be screened against their
+own criteria and, if you choose, shown in the diagram as records found by other methods.
 
 ---
 
@@ -230,7 +263,8 @@ and write‑up stay yours.
 2. Choose which **scenes** to include (timeline, keyword/author/institution/
    country/source races, co‑occurrence network, thematic drift, outro), set the
    **title**, and pick **captions** or a **neural voice‑over**.
-3. Render and **Save** the MP4.
+3. Render and **Save** the MP4. A narrated video gets an Excel audit of what the voice
+   says beside it.
 
 It’s the fastest way to make a review land with an audience that won’t read the
 full report.
@@ -252,6 +286,12 @@ numbers.
 With AI enabled, chat with the assistant about **your specific dataset** — ask
 what the busiest research fronts are, which authors bridge clusters, or to
 explain a figure. It answers from your loaded corpus.
+
+A line under each reply says which of its figures were found in the data, worked out
+from it, not checked or not found. It tells you what could be checked, not whether the
+reply is right. Conversations about a saved analysis are kept on your computer with that
+analysis and deleted with it. **Save conversation with its audit** writes an Excel
+workbook of the conversation.
 
 ---
 
@@ -281,6 +321,10 @@ explain a figure. It answers from your loaded corpus.
   (OVHcloud, Groq, OpenRouter) have their own terms: read them before you send
   unpublished work. The chronicle's narration script is written by your Claude
   subscription only when AI is on with the subscription chosen.
+- **Patent search.** The patent search, with your EPO key and secret, goes to the European
+  Patent Office; the key and secret go nowhere else. The AI service you chose receives your
+  research question to draft the search and, for the AI notes and screening, the patents'
+  titles, abstracts and applicants.
 - **Chronicle voice.** A chronicle with a neural voice sends its narration text to Microsoft's online read-aloud service to be spoken (no key, no account); pick *Offline voice* to keep it on your computer.
 - **The list of AI models.** While AI is on, and when you open a model list, the
   app reads the list of models published in this repository (`catalog/models.json`),
@@ -299,7 +343,8 @@ explain a figure. It answers from your loaded corpus.
   your own records, your question or your files is sent. The contact e-mail you set
   for open-access retrieval, if any, goes to OpenAlex and Crossref, which ask for
   one; an OpenAlex key goes to OpenAlex only, a Scopus key and institution token to
-  Elsevier only. To switch the lookup off, set the Windows environment variable
+  Elsevier only; an NCBI key to NCBI only. To switch the lookup off, set the Windows
+  environment variable
   `BIBLIOSENSE_REFERENCE_LOOKUP` to `off` and restart the app; cited works then
   show what your own data holds.
 
@@ -311,9 +356,10 @@ explain a figure. It answers from your loaded corpus.
 |---|---|
 | **SmartScreen blocks first launch** | *More info → Run anyway* (the app isn’t code‑signed yet). |
 | **A database lane won’t run live** | PubMed needs no key; **Scopus needs your Scopus API key** (Settings gear). Some keys only return full records on a subscribing campus network — switch that lane to browser‑assisted instead. |
-| **AI features greyed out** | Choose a service (OVHcloud needs no key), then toggle AI on. |
+| **AI features greyed out** | Choose a service, then toggle AI on. |
+| **"OVHcloud AI Endpoints asks to wait about … min"** | OVHcloud's limit without a key is used up. Choose another service in Settings; Groq's key is free. |
 | **A cited work shows "Abstract not retrieved: a lookup service did not answer..."** | The catalogue was busy or its shared daily allowance was spent. Press **Refresh figures** in the Report tab later, or add a free OpenAlex key (Settings gear) and open the report again. |
-| **Large corpus feels slow** | 8 GB RAM is recommended for >1000 records; analysis is heaviest on first run. With relevance screening on, a several‑hundred‑record corpus takes a few minutes for the triage pass alone with the Claude subscription or a paid key, and about 25 minutes per 1,000 records on OVHcloud; the progress count keeps moving throughout. |
+| **Large corpus feels slow** | 8 GB RAM is recommended for >1000 records; analysis is heaviest on first run. With relevance screening on, a several‑hundred‑record corpus takes a few minutes for the triage pass alone with the Claude subscription or a paid key; a free service is slower. |
 
 ---
 
