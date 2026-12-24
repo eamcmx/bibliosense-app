@@ -1,6 +1,6 @@
 # bibliosense — User Guide
 
-**Version 0.8.4 · Windows 10/11 (64‑bit)**
+**Version 0.8.5 · Windows 10/11 (64‑bit)**
 
 This guide takes you from a fresh install to your first complete analysis, your
 first PRISMA‑screened core corpus, and your first Chronicle video. Every section is
@@ -12,9 +12,9 @@ a short checklist of what to click and what to expect.
 
 Pick one (both are the same app):
 
-- **`bibliosense_0.8.4_x64-setup.exe`**: standard installer; adds a Start‑menu
+- **`bibliosense_0.8.5_x64-setup.exe`**: standard installer; adds a Start‑menu
   shortcut. Best for most users.
-- **`bibliosense_0.8.4_x64_en-US.msi`**: for IT‑managed machines.
+- **`bibliosense_0.8.5_x64_en-US.msi`**: for IT‑managed machines.
 
 > **First launch may show a Windows SmartScreen notice** (the app isn’t
 > code‑signed yet). Click **More info → Run anyway**.
@@ -22,6 +22,10 @@ Pick one (both are the same app):
 Your saved analyses live in your user profile and your keys in Windows
 Credential Manager — nothing is written elsewhere.
 
+> **Upgrading from 0.8.4?** 0.8.5 checks AI statements about single papers more strictly. An
+> analysis saved earlier keeps its old check: run it again before you use its AI text in a
+> manuscript.
+>
 > **Upgrading from 0.7.4 or earlier?** 0.7.5 corrects statistics and AI text in
 > the report. Analyses saved by earlier versions open with a **Legacy** badge;
 > re-run them to get the corrected numbers, and regenerate any report you
@@ -154,7 +158,11 @@ assistance on top.
    once and otherwise withheld with a visible note, and the report ends with an
    *AI generation log* (model, date and prompt version for each paragraph).
    A statement that rests on one paper is also read against that paper's abstract by the AI service you
-   chose; a sentence the abstract does not support is taken out, with a note.
+   chose. It is taken out, with a note, when the abstract contradicts any part of it or mentions none
+   of it. When the abstract supports one part and is silent on the rest, the statement stays, and the
+   evidence workbook lists it as partly supported: a wrong detail that the abstract does not mention can
+   still be printed. The check can still miss an error or take out a
+   true sentence, so read the paper before you cite a statement.
 
 ### Cited works in full
 The works your corpus cites most are printed as full references wherever the

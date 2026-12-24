@@ -2,6 +2,36 @@
 
 All notable user-facing changes. Dates are release dates.
 
+## 0.8.5 (2026-12)
+
+A stricter check of what the AI writes about single papers. Nothing else in the app changed.
+
+### Fixed
+- **A statement that the abstract contradicts in one part is now taken out.** With AI on, a
+  statement in the analysis report that rests on one paper is read against that paper's abstract
+  by the AI service you chose. In 0.8.4 the AI service could name an error in a statement and
+  still pass it as partly supported, and the report printed it. We gave Claude Opus 5.6 60
+  statements that each held an error and 54 true ones, twice. With the 0.8.4 instructions it
+  passed 20 errors in one run and 42 in the other. With the 0.8.5 instructions it passed none, and
+  it rejected no true statement. Claude Sonnet 5.6, run once with the new instructions, gave the
+  same result. Other AI services were not tested.
+- **True sentences with a rank or a citation count are no longer taken out by mistake.** The app
+  compares these numbers with the record itself. It sometimes compared a paper's rank in its
+  cluster with its rank in the whole corpus, or one paper's citations with another's. On 1,590
+  statements from saved analyses and test reports, the old rule took out 53 true sentences and
+  the new one none. Both caught the 9 wrong ones.
+
+### Good to know
+- An analysis saved by an earlier version keeps its old check. Run it again to get the new one.
+- A statement stays when the abstract supports one part of it and is silent on the rest, so a
+  wrong detail that the abstract does not mention can still be printed. The evidence workbook
+  lists such a statement as partly supported.
+- Patent notes and the reasons given in patent screening go through the same AI check. On 33
+  patent statements that we made wrong on purpose, each of three runs missed one, where the patent
+  said nothing about the wrong detail. The 33 true ones all passed.
+- The check can still miss an error or take out a true sentence. Read the paper before you cite
+  a statement.
+
 ## 0.8.4 (2026-12)
 
 Several research questions in one search, Excel workbooks that let you check what the

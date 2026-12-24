@@ -8,8 +8,8 @@ abstract: >-
   a human re-screens a stratified random sample and the AI-to-human agreement (Cohen's κ) is
   reported.
 type: software
-version: "0.8.4"
-date-released: "2026-12-23"
+version: "0.8.5"
+date-released: "2026-12-24"
 authors:
   - family-names: "Merchán-Cruz"
     given-names: "Emmanuel A."
